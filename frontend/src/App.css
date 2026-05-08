@@ -483,7 +483,7 @@ a { color: inherit; text-decoration: none; }
 @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
 
 /* ── Chat Tab ─────────────────────────────────────────────────────────────── */
-.chat-container { display: flex; flex-direction: column; height: calc(100vh - 200px); }
+.chat-container { display: flex; flex-direction: column; height: calc(100vh - 145px); }
 .chat-messages {
   flex: 1; overflow-y: auto; padding: 8px 0;
   display: flex; flex-direction: column; gap: 16px;
