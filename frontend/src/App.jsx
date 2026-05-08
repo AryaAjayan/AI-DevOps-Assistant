@@ -89,7 +89,7 @@ export default function App() {
             <div className="sidebar-logo">⚙️</div>
             <div className="sidebar-title-wrapper">
               <div className="sidebar-title">AI DevOps</div>
-              <div className="sidebar-subtitle">Gemini · RAG</div>
+              <div className="sidebar-subtitle">RAG Engine</div>
             </div>
           </div>
           <button className="sidebar-toggle" onClick={toggleSidebar}>
