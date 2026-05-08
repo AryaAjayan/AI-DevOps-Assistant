@@ -12,6 +12,7 @@ from fastapi import FastAPI, Request
 from fastapi.openapi.utils import get_openapi
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from prometheus_fastapi_instrumentator import Instrumentator
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
@@ -98,7 +99,7 @@ app.include_router(ws.router,         prefix="/ws",       tags=["WebSocket"])
 
 
 # ── Health checks ──────────────────────────────────────────────────────────────
-@app.get("/", tags=["Root"])
+@app.get("/api/root", tags=["Root"])
 def read_root():
     return {
         "service": "AI DevOps Assistant",
@@ -126,3 +127,11 @@ async def global_exception_handler(request: Request, exc: Exception):
         status_code=500,
         content={"detail": f"Internal server error: {str(exc)}"},
     )
+
+
+# ── Serve Frontend Static Files ────────────────────────────────────────────────
+import os
+frontend_dist = os.path.abspath(os.path.join(os.path.dirname(__file__), "../frontend/dist"))
+if os.path.exists(frontend_dist):
+    app.mount("/", StaticFiles(directory=frontend_dist, html=True), name="static")
+

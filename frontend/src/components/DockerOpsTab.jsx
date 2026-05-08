@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { API_URL, Spinner, ErrorBox, CodePanel, copyToClipboard } from '../utils.jsx'
 
-const WS_URL = import.meta.env.VITE_WS_URL || 'ws://localhost:8000'
+const WS_URL = import.meta.env.VITE_WS_URL || (window.location.protocol === 'https:' ? 'wss://' : 'ws://') + window.location.host
 
 export default function DockerOpsTab({ token }) {
   const [tab, setTab] = useState('build')

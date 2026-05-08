@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 
-const API_URL = ''  // Vite proxy forwards /auth, /chat, /logs, etc. → http://backend:8000
+const API_URL = import.meta.env.VITE_API_URL || ''  // Dynamic in prod, fallback to local proxy in dev
 
 export { API_URL }
 
