@@ -12,8 +12,9 @@ from middleware.auth import hash_password, verify_password, create_access_token
 
 router = APIRouter()
 
-# ── Redis user store ────────────────────────────────────────────────────────────
+# ── Redis user store with in-memory fallback ─────────────────────────────────────
 REDIS_URL = os.getenv("REDIS_URL", "redis://redis:6379")
+_MOCK_USERS = {}
 
 def _get_redis():
     return redis_lib.from_url(REDIS_URL, decode_responses=True)
@@ -25,12 +26,15 @@ def _get_user(username: str) -> dict | None:
         data = r.get(f"user:{username}")
         return json.loads(data) if data else None
     except Exception:
-        return None
+        return _MOCK_USERS.get(username)
 
 
 def _save_user(username: str, hashed_pw: str):
-    r = _get_redis()
-    r.set(f"user:{username}", json.dumps({"username": username, "password": hashed_pw}))
+    try:
+        r = _get_redis()
+        r.set(f"user:{username}", json.dumps({"username": username, "password": hashed_pw}))
+    except Exception:
+        _MOCK_USERS[username] = {"username": username, "password": hashed_pw}
 
 
 # ── Endpoints ──────────────────────────────────────────────────────────────────

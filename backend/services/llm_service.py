@@ -15,8 +15,8 @@ api_key = os.getenv("GEMINI_API_KEY")
 if api_key:
     genai.configure(api_key=api_key)
 
-# Use gemini-1.5-flash for low-latency responses
-_model = genai.GenerativeModel('gemini-1.5-flash') if api_key else None
+# Use gemini-2.5-flash for low-latency responses
+_model = genai.GenerativeModel('gemini-2.5-flash') if api_key else None
 
 MOCK_MODE = not bool(api_key)
 

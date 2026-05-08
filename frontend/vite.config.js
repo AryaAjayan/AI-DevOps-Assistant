@@ -1,6 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
+const BACKEND_URL = process.env.BACKEND_URL || 'http://127.0.0.1:8000'
+
 export default defineConfig({
   plugins: [react()],
   server: {
@@ -10,17 +12,17 @@ export default defineConfig({
       usePolling: true, // Required for volume mounts on Windows/WSL
     },
     proxy: {
-      '/auth':     { target: 'http://backend:8000', changeOrigin: true },
-      '/chat':     { target: 'http://backend:8000', changeOrigin: true },
-      '/logs':     { target: 'http://backend:8000', changeOrigin: true },
-      '/docker':   { target: 'http://backend:8000', changeOrigin: true },
-      '/cicd':     { target: 'http://backend:8000', changeOrigin: true },
-      '/cloud':    { target: 'http://backend:8000', changeOrigin: true },
-      '/security': { target: 'http://backend:8000', changeOrigin: true },
-      '/ws':       { target: 'http://backend:8000', changeOrigin: true, ws: true },
-      '/metrics':  { target: 'http://backend:8000', changeOrigin: true },
-      '/api':      { target: 'http://backend:8000', changeOrigin: true },
-      '/docs':     { target: 'http://backend:8000', changeOrigin: true },
+      '/auth':     { target: BACKEND_URL, changeOrigin: true },
+      '/chat':     { target: BACKEND_URL, changeOrigin: true },
+      '/logs':     { target: BACKEND_URL, changeOrigin: true },
+      '/docker':   { target: BACKEND_URL, changeOrigin: true },
+      '/cicd':     { target: BACKEND_URL, changeOrigin: true },
+      '/cloud':    { target: BACKEND_URL, changeOrigin: true },
+      '/security': { target: BACKEND_URL, changeOrigin: true },
+      '/ws':       { target: BACKEND_URL, changeOrigin: true, ws: true },
+      '/metrics':  { target: BACKEND_URL, changeOrigin: true },
+      '/api':      { target: BACKEND_URL, changeOrigin: true },
+      '/docs':     { target: BACKEND_URL, changeOrigin: true },
     },
   },
 })

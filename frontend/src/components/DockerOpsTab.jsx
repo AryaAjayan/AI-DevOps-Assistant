@@ -141,11 +141,12 @@ export default function DockerOpsTab({ token }) {
                 </div>
                 <div className="result-card-body">
                   {buildResult.image_id && <><strong>Image ID:</strong> {buildResult.image_id}<br /></>}
-                  {buildResult.error && <><strong>Error:</strong> {buildResult.error}<br /></>}
+                  {(buildResult.error || buildResult.detail) && <><strong>Error:</strong> {buildResult.error || buildResult.detail}<br /></>}
                   {buildResult.suggestions?.map((s,i) => <div key={i}>💡 {s}</div>)}
+                  {!buildResult.suggestions && (buildResult.detail || buildResult.error) && <div>💡 Ensure your Dockerfile has valid syntax and Docker Desktop is running.</div>}
                 </div>
               </div>
-              <CodePanel title="Build Logs" icon="📋" content={buildResult.build_logs} placeholder="" placeholderIcon="📋" copied={copied} onCopy={() => copyToClipboard(buildResult.build_logs, setCopied)} />
+              <CodePanel title="Build Logs" icon="📋" content={buildResult.build_logs || buildResult.detail || buildResult.error || 'No logs available.'} placeholder="" placeholderIcon="📋" copied={copied} onCopy={() => copyToClipboard(buildResult.build_logs || buildResult.detail || buildResult.error, setCopied)} />
             </>}
             {!buildResult && <div className="code-panel"><div className="code-placeholder"><div className="code-placeholder-icon">🔨</div><span>Build output will appear here</span></div></div>}
           </div>
@@ -175,11 +176,12 @@ export default function DockerOpsTab({ token }) {
               <div className="result-card-body">
                 {runResult.container_id && <><strong>ID:</strong> {runResult.container_id}<br /></>}
                 {runResult.port_mapping && <><strong>Ports:</strong> {runResult.port_mapping}<br /></>}
-                {runResult.error && <><strong>Error:</strong> {runResult.error}<br /></>}
+                {(runResult.error || runResult.detail) && <><strong>Error:</strong> {runResult.error || runResult.detail}<br /></>}
                 {runResult.debug_suggestions?.map((s,i) => <div key={i}>💡 {s}</div>)}
+                {!runResult.debug_suggestions && (runResult.detail || runResult.error) && <div>💡 Verify your Docker image tag exists and container ports are open.</div>}
               </div>
             </div>}
-            {runResult?.startup_logs && <CodePanel title="Startup Logs" icon="📋" content={runResult.startup_logs} placeholder="" placeholderIcon="📋" copied={copied} onCopy={() => copyToClipboard(runResult.startup_logs, setCopied)} />}
+            {runResult && (runResult.startup_logs || runResult.detail || runResult.error) && <CodePanel title="Startup Logs" icon="📋" content={runResult.startup_logs || runResult.detail || runResult.error} placeholder="" placeholderIcon="📋" copied={copied} onCopy={() => copyToClipboard(runResult.startup_logs || runResult.detail || runResult.error, setCopied)} />}
             {!runResult && <div className="code-panel"><div className="code-placeholder"><div className="code-placeholder-icon">▶️</div><span>Run output will appear here</span></div></div>}
           </div>
         </div>
