@@ -1,7 +1,6 @@
 # AI DevOps Assistant 🤖⚙️
 
-A production-grade, AI-powered SaaS platform for DevOps automation — built with FastAPI, React, Docker, and Google Gemini.
-
+The **AI DevOps Assistant** is a full-stack, LLM-powered workflow tool designed to automate and simplify daily infrastructure tasks. Built with a fast, containerized architecture using FastAPI, React, and Redis, the assistant leverages the Gemini LLM to instantly generate production-ready Dockerfiles, Kubernetes manifests, CI/CD pipelines, and cloud deployment scripts. Rather than functioning as a generic chatbot, it uses strict prompting guardrails and ChromaDB for contextual retrieval (RAG) to ensure the AI outputs valid, structured configuration files and accurately diagnoses errors from system logs. To ensure reliability and track system health, the entire generative pipeline is instrumented with Prometheus and Grafana, providing a production-grade observability layer right out of the box.
 ## Architecture
 
 ```
